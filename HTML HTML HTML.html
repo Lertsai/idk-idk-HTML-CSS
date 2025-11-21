@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Link</title>
+    <style>
+        /* Initial styling for the innocent looking page */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            transition: background-color 0.5s;
+            overflow: hidden;
+        }
+
+        #trigger-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        #trigger-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* The container for the hacked message, hidden by default */
+        #hacked-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        /* CSS Animation for the flashing background */
+        @keyframes warning-flash {
+            0% { background-color: #000; }
+            50% { background-color: #330000; }
+            100% { background-color: #000; }
+        }
+
+        /* Styling for the hacked state */
+        body.hacked-active {
+            animation: warning-flash 0.5s infinite;
+            background-color: black;
+        }
+
+        h1 {
+            color: #ff0000;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 3rem;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        p {
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.5rem;
+        }
+
+        .flag {
+            font-size: 5rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- The Link/Button -->
+    <a href="#" id="trigger-btn" onclick="fakeHack()">OPEN LINK</a>
+
+    <!-- The Hacked Message Overlay -->
+    <div id="hacked-screen">
+        <h1>⚠️ SYSTEM ALERT ⚠️</h1>
+        <p>YOU GOT HACKED FROM CANADA</p>
+        <p>STUPID DUMB ASS</p>
+     
+        <p style="margin-top: 30px; font-size: 1rem; color: white;">(You are cooked)</p>
+    </div>
+
+    <script>
+        function fakeHack() {
+            // 1. Hide the original button
+            document.getElementById('trigger-btn').style.display = 'none';
+
+            // 2. Show the hacked message container
+            document.getElementById('hacked-screen').style.display = 'flex';
+
+            // 3. Add the class that makes the background flash red/black
+            document.body.classList.add('hacked-active');
+
+            // 4. Optional: Go fullscreen for better effect
+            let elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            }
+        }
+    </script>
+
+</body>
+</html>
